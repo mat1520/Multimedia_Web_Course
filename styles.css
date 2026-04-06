@@ -1,0 +1,102 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&family=JetBrains+Mono:wght@400;700&display=swap');
+
+/* Variables de color y fuente */
+:root {
+  --fondo: #131318;
+  --tarjeta: #1b1b20;
+  --barra: #35343a;
+  --verde: #00ff41;
+  --cyan: #00d4ff;
+  --texto: #e4e1e9;
+  --gris: #b9ccb2;
+}
+
+/* Reset básico */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+/* Estilos generales del body */
+body {
+  background-color: var(--fondo);
+  color: var(--texto);
+  font-family: 'JetBrains Mono', monospace;
+  line-height: 1.6;
+}
+
+/* Enlace para saltar al contenido (accesibilidad) */
+.skip-link {
+  position: absolute;
+  top: -3rem;
+  left: 0.5rem;
+  background: var(--verde);
+  color: #000;
+  padding: 0.4rem 0.8rem;
+  font-size: 0.8rem;
+}
+.skip-link:focus { top: 0.5rem; }
+
+/* Cabecera principal */
+header {
+  background-color: #131318;
+  border-bottom: 1px solid rgba(0, 255, 65, 0.2);
+  text-align: center;
+  padding: 1.5rem 1rem;
+}
+header h1 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 2.5rem;
+  color: var(--verde);
+  text-shadow: 0 0 16px rgba(0, 255, 65, 0.5);
+}
+header p { font-size: 0.85rem; color: var(--gris); margin-top: 0.25rem; }
+
+/* Barra de navegación */
+nav { background-color: var(--tarjeta); }
+nav ul { display: flex; flex-wrap: wrap; justify-content: center; list-style: none; padding: 0.5rem; gap: 0.5rem; }
+nav a { color: var(--gris); text-decoration: none; padding: 0.4rem 0.8rem; border: 1px solid transparent; }
+nav a:hover { color: var(--verde); border-color: rgba(0, 255, 65, 0.3); }
+
+/* Área principal */
+main { max-width: 1200px; margin: 0 auto; padding: 3rem 1.5rem; }
+section { margin-bottom: 4rem; }
+section > h2 { font-family: 'Space Grotesk', sans-serif; font-size: 1.3rem; text-transform: uppercase; padding-left: 0.75rem; border-left: 3px solid var(--verde); margin-bottom: 0.4rem; }
+section > p { font-size: 0.7rem; color: var(--verde); padding-left: 0.75rem; margin-bottom: 1.8rem; }
+
+/* Rejilla de tarjetas */
+.media-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; list-style: none; padding: 0; }
+.media-grid li { display: contents; }
+
+/* Tarjeta (article) */
+article { background-color: var(--tarjeta); border-left: 2px solid var(--verde); transition: transform 0.2s; }
+article:hover { transform: translateY(-3px); }
+
+/* Barra superior de cada tarjeta */
+.card-bar { background-color: var(--barra); padding: 0.3rem 0.75rem; font-size: 0.65rem; color: var(--verde); display: flex; justify-content: space-between; }
+.card-bar span { color: var(--cyan); }
+
+/* Videos: iframe con relación de aspecto 16:9 */
+.video-embed { width: 100%; aspect-ratio: 16 / 9; border: none; display: block; }
+
+/* Podcasts: iframe de altura fija */
+.audio-embed { width: 100%; height: 352px; border: none; border-radius: 12px; display: block; }
+
+/* Textos dentro de las tarjetas */
+article h3 { font-family: 'Space Grotesk', sans-serif; font-size: 1rem; padding: 0.5rem 1rem 0; }
+article p { font-size: 0.82rem; color: var(--gris); padding: 0.4rem 1rem; }
+article a.more-link { display: inline-block; margin: 0.4rem 1rem 0.75rem; font-size: 0.72rem; color: var(--verde); text-decoration: none; border-bottom: 1px solid rgba(0, 255, 65, 0.3); }
+article a.more-link:hover { color: var(--cyan); }
+
+/* Secciones con acento cyan (podcasts y galería) */
+#podcasts article, #galeria article { border-left-color: var(--cyan); }
+#podcasts .card-bar { color: var(--cyan); }
+
+/* Imágenes de la galería */
+#galeria img { width: 100%; height: 200px; object-fit: cover; display: block; filter: saturate(0.7); transition: filter 0.3s; }
+#galeria article:hover img { filter: saturate(1); }
+#galeria article { overflow: hidden; }
+
+/* Pie de página */
+footer { background-color: var(--tarjeta); border-top: 1px solid rgba(0, 255, 65, 0.15); text-align: center; padding: 1.8rem 1rem; font-size: 0.75rem; color: var(--gris); }
+footer a { color: var(--cyan); text-decoration: none; margin: 0 0.5rem; }
+footer a:hover { color: var(--verde); }
+footer p + p { margin-top: 0.5rem; }
